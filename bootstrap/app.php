@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
     $middleware->alias([
         'checkLogin' => \App\Http\Middleware\CheckLogin::class,
         'backlogin'=>\App\Http\Middleware\backlogin::class,
