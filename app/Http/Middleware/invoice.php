@@ -17,7 +17,7 @@ class invoice
 {
     if (!Auth::check()) {
         return redirect()->route('login');
-    }
+      }
 
     if (!Auth::user()->invoices) {
         abort(403, 'ليس لديك صلاحية للوصول لهذه الصفحة');

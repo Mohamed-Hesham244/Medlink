@@ -77,7 +77,9 @@ $users = User::whereIn('id', function ($query) {
 })->where('id' , '!=' , Auth::id())->get();
 
 
-    return view('peremission.index' , compact('users'));
+    $users2 = User::where('id','!=' , Auth::id())->get();
+
+    return view('peremission.index' , compact('users','users2'));
    }
 
    public function adduser(Request $request){
@@ -152,6 +154,16 @@ $user->password=Hash::make($request->password);
     DB::table('sessions')->where('user_id', $user->id)->delete();
 
     return back()->with('success', 'تم تسجيل خروج المستخدم بنجاح.');
+
+   }
+
+   public function deleteuser($id){
+
+   $user = User::findOrFail($id);
+
+   $user->delete();
+
+   return back()->with('success','تم حذف المستخدم بنجاح');
 
    }
 

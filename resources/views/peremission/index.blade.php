@@ -50,7 +50,7 @@
    
 
    
-
+                <h2>Online users</h2>
             <!-- Users Table -->
             <div class="card shadow-sm">
                 <div class="table-responsive">
@@ -143,6 +143,101 @@
                 </div>
 
             </div>
+
+                <h2>All users</h2>
+            <!-- Users Table -->
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المعرف</th>
+                                <th>اسم الموظف</th>
+                                <th>الفواتير</th>
+                                <th>تسجيل المدفوعات</th>
+                                <th>مسؤول نظام؟</th>
+                                <th class="text-start">إدارة الصلاحيات</th>
+                                <th>تسجيل خروج </th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                              @foreach($users2 as $u)
+
+                            <tr>
+                                <td class="fw-bold">#{{ $u->id }}</td>
+                                <td>
+                                    <div class="fw-semibold">{{ $u->name }}</div>
+                                </td>
+
+@if ($u->invoices)
+<td><span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle-fill ms-1"></i>مسموح</span></td>
+@else
+<td><span class="badge bg-secondary-subtle text-muted"><i class="bi bi-x-circle ms-1"></i>محظور</span></td>
+@endif
+
+
+@if ($u->payments)
+    
+<td><span class="badge bg-info-subtle text-info"><i class="bi bi-check-circle-fill ms-1"></i>مسموح</span></td>
+@else
+<td><span class="badge bg-secondary-subtle text-muted"><i class="bi bi-x-circle ms-1"></i>محظور</span></td>
+@endif
+
+
+@if ($u->admin)
+    
+<td><span class="badge bg-dark text-white"><i class="bi bi-shield-lock-fill ms-1"></i>مسؤول</span></td>
+@else
+<td><span class="badge bg-light text-secondary border">موظف</span></td>
+@endif
+
+@if (Auth::user()->admin)
+<td class="text-start">
+<button
+    type="button"
+    class="btn btn-sm btn-outline-primary"
+
+    onclick="openEditUserModal(
+        {{ $u->id }},
+        @js($u->name),
+        {{ (int) $u->invoices }},
+        {{ (int) $u->payments }},
+        {{ (int) $u->admin }}
+    )"
+
+    data-bs-toggle="modal"
+    data-bs-target="#editUserModal">
+
+    <i class="bi bi-sliders ms-1"></i>
+    الصلاحيات
+
+</button>
+                                    
+                                  
+                                  
+                                    </button>
+                                </td>
+
+<td>
+    <form action="{{ Route('deleteuser' , $u->id) }}" method="POST">
+        
+        
+        <button type="submit" onclick="confirm('Are you sure that you want to delete this user?')" class="sidebar-logout" title="تسجيل الخروج">
+            <i class="bi bi-box-arrow-left"></i>
+        </button>
+    </form>
+</td>
+@endif
+                            </tr>
+
+@endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
         </main>
     </div>
 
