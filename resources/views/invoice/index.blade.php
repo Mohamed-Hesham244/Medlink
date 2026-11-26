@@ -2311,7 +2311,7 @@ async function shareInvoicePDF(id) {
             await navigator.share({
                 files: [file],
                 title: `فاتورة رقم ${id}`,
-                text: 'فاتورة من MED LINK'
+
             });
 
         } else {

@@ -227,9 +227,9 @@ public function pdf($id)
     $mpdf->WriteHTML($html);
 
     return response(
-        $mpdf->Output('invoice-' . $id . '.pdf', 'S')
+        $mpdf->Output('invoice-'. date('Y-m-d H:i')  . $id . '.pdf', 'S')
     )->header('Content-Type', 'application/pdf')
-     ->header('Content-Disposition', 'inline; filename="invoice-' . $id . '.pdf"');
+     ->header('Content-Disposition', 'inline; filename="invoice-' . $id . date('Y-m-d H:i') . '.pdf"');
 }
     /**
      * Show the form for editing the specified resource.
