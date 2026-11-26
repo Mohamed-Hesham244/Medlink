@@ -11,8 +11,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/invoices/lastprices', [ItemController::class, 'lastPrices'])
     ->name('invoices.last-prices');
-
-    
 Route::get('/Mohamed',[AuthController::class , 'register'])->name('register');
 Route::post('/store',[AuthController::class , 'store'])->name('store');
 Route::get('/login',[AuthController::class , 'login'])->name('login')->middleware('throttle:5,1');;
@@ -66,9 +64,9 @@ Route::get('/search.items' , [ItemController::class , 'search'])->name('items.se
 Route::get('/invoices/lastprices', [ItemController::class, 'lastPrices'])
     ->name('invoices.last-prices');
 
-    Route::put('/item.edit',[ItemController::class , 'update'])->name('item.update');
-    Route::get('/items.invoices/{id}' , [ItemController::class , 'item_invoices'])->name('items.invoices');
-    Route::get('/items.invoices.customer/{id}/{customer_id}' , [ItemController::class , 'item_invoices_customers'])->name('items.invoices.customers');
+Route::put('/item.edit',[ItemController::class , 'update'])->name('item.update');
+Route::get('/items.invoices/{id}' , [ItemController::class , 'item_invoices'])->name('items.invoices');
+Route::get('/items.invoices.customer/{id}/{customer_id}' , [ItemController::class , 'item_invoices_customers'])->name('items.invoices.customers');
     
     
     
@@ -81,3 +79,7 @@ Route::get('/invoices/lastprices', [ItemController::class, 'lastPrices'])
     
     
     });
+
+Route::get('/invoice/show/{id}', [InvoiceController::class , 'show_invoice'])->name('invoice.show');
+
+Route::get('/invoice/pdf/{id}', [InvoiceController::class , 'pdf'])->name('invoice.pdf');

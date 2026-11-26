@@ -205,6 +205,8 @@
                                 <th>رابط البوابة الإلكترونية</th>
                                 <th>المجموع الكلي</th>
                                 <th class="text-start">الإجراءات</th>
+                                <th class="text-start">مشاركه الفاتوره</th>
+                                
                             </tr>
                         </thead>
                         <tbody id="invoicesTableBody">
@@ -245,6 +247,7 @@
                                 <td class="fw-bold text-teal" style="color: var(--primary-color);">
                                     {{ $inv->total }}
                                 </td>
+
                                 <td class="text-start">
                                     <button class="btn btn-sm btn-outline-primary ms-1" onclick="viewInvoiceDetails({{ $inv->id }})" title="عرض / طباعة">
                                         <i class="bi bi-receipt"></i> عرض
@@ -253,6 +256,18 @@
                                         <i class="bi bi-pencil"></i> تعديل
                                     </button>
                                 </td>
+                                <td class="text-start">
+<button class="btn btn-sm btn-outline-primary ms-1"
+    onclick="copyInvoiceLink({{ $inv->id }})"
+    title="نسخ الرابط">
+    <i class="bi bi-link-45deg"></i> نسخ الرابط
+</button>
+<button class="btn btn-success" onclick="shareInvoicePDF({{ $inv->id }})">
+    <i class="bi bi-whatsapp"></i>
+    مشاركة PDF
+</button>
+                                </td>
+
                             </tr>
                   
 
@@ -470,7 +485,7 @@
                         <div class="small text-secondary" id="viewCustomerPhoneText">هاتف: 07701234567</div>
                     </div>
                     <div class="col-5 text-start">
-                        <span class="text-uppercase small fw-bold text-muted d-block">تفاصيل الفوترة:</span>
+                        <span class="text-uppercase small fw-bold text-muted d-block">تفاصيل الفاتورة:</span>
                         <div id="viewPortalLinkBox" class="small mt-1">
                             رابط البوابة: <a href="https://portal.moh.gov.iq/inv/1024" target="_blank" id="viewPortalLinkAnchor" class="fw-bold text-primary text-truncate d-inline-block" style="max-width: 200px;">https://portal.moh.gov.iq/inv/1024</a>
                         </div>
@@ -1026,6 +1041,20 @@ function searchInvoices(url = null) {
 </button>
                     </td>
 
+
+                    
+                    <td class="text-start">
+<button class="btn btn-sm btn-outline-primary ms-1"
+    onclick="copyInvoiceLink(${inv.id})"
+    title="نسخ الرابط">
+    <i class="bi bi-link-45deg"></i> نسخ الرابط
+</button>
+<button class="btn btn-success">
+    <i class="bi bi-whatsapp"></i>
+    مشاركة PDF
+</button>
+
+                    </td>
                 </tr>
             `;
 
@@ -2242,6 +2271,72 @@ viewInvoiceModal.addEventListener('hidden.bs.modal', function () {
 
 if (document.getElementById('successAlert')) {
     deleteInvoiceDraft();
+}
+
+
+function copyInvoiceLink(id) {
+
+    let url = `{{ url('/invoice/show') }}/${id}`;
+
+    navigator.clipboard.writeText(url)
+        .then(() => {
+            alert('✅ تم نسخ رابط الفاتورة بنجاح');
+        })
+        .catch(() => {
+            alert('❌ فشل نسخ الرابط');
+        });
+
+}
+
+async function shareInvoicePDF(id) {
+
+    try {
+
+        const response = await fetch(`/invoice/pdf/${id}`);
+
+        if (!response.ok) {
+            throw new Error('PDF Error');
+        }
+
+        const blob = await response.blob();
+
+        const file = new File(
+            [blob],
+            `invoice-${id}.pdf`,
+            { type: 'application/pdf' }
+        );
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+
+            await navigator.share({
+                files: [file],
+                title: `فاتورة رقم ${id}`,
+                text: 'فاتورة من MED LINK'
+            });
+
+        } else {
+
+            alert('المتصفح لا يدعم مشاركة الملفات مباشرة. سيتم تحميل الفاتورة.');
+
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `invoice-${id}.pdf`;
+            a.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+    } catch (error) {
+
+        if (error.name !== 'AbortError') {
+            alert('حدث خطأ أثناء مشاركة الفاتورة');
+            console.error(error);
+        }
+
+    }
+
 }
 </script>
 

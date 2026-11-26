@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\d_invoice;
 use App\Models\invoice;
 use App\Models\item;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
+use Mpdf\Mpdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -187,6 +188,49 @@ return view('invoice.index', compact('invoices'));
     ]);
 }
 
+
+    public function show_invoice($id){
+
+    $invoice = invoice::with([
+        'd_invoice.items',
+        'customer:id,name,address,phone'
+    ])->findOrFail($id);
+
+
+    return view('invoice.show' , compact('invoice'));
+
+
+    }
+
+
+public function pdf($id)
+{
+    $invoice = invoice::with([
+        'd_invoice.items',
+        'customer:id,name,address,phone'
+    ])->findOrFail($id);
+
+    $html = view('invoice.pdf', compact('invoice'))->render();
+
+    $mpdf = new Mpdf([
+        'mode' => 'utf-8',
+        'format' => 'A4',
+        'orientation' => 'P',
+        'default_font' => 'dejavusans',
+        'autoScriptToLang' => true,
+        'autoLangToFont' => true,
+        'tempDir' => storage_path('app/mpdf')
+    ]);
+
+    $mpdf->SetDirectionality('rtl');
+
+    $mpdf->WriteHTML($html);
+
+    return response(
+        $mpdf->Output('invoice-' . $id . '.pdf', 'S')
+    )->header('Content-Type', 'application/pdf')
+     ->header('Content-Disposition', 'inline; filename="invoice-' . $id . '.pdf"');
+}
     /**
      * Show the form for editing the specified resource.
      */
@@ -357,4 +401,7 @@ $invoice->d_invoice()->delete();
 
 
         }
+
+
+
 }
