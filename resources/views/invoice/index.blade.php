@@ -535,7 +535,7 @@
                     @csrf
                     <input type="number" name="id" id="delete_id" hidden>
 
-                 <button type="submit" class="btn btn-outline-danger ms-auto" onclick="confirm('هل انت متاكد من اجراء هذه العمليه؟')">
+                 <button type="submit" class="btn btn-outline-danger ms-auto" onclick="return confirm('هل انت متاكد من اجراء هذه العمليه؟')">
                      <i class="bi bi-trash ms-1"></i>حذف الفاتورة
                     </button>
                 </form>
