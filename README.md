@@ -1,58 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💊 MED LINK
+### Smart Medical Inventory & Invoice Management System
+
+MED LINK is a web-based management system designed to simplify and organize the daily operations of pharmacies and medical supply businesses.
+
+The system provides an integrated solution for managing inventory, customers, suppliers, invoices, payments, and financial transactions through a modern and user-friendly dashboard.
+
+---
+
+## 🚀 Features
+
+### 📊 Dashboard
+- Overview of business operations.
+- Inventory statistics.
+- Low-stock alerts.
+- Quick access to important information.
+
+### 📦 Inventory Management
+- Add, edit, and delete medical products.
+- Track available stock quantities.
+- Automatic stock updates based on purchases and sales.
+- Low-stock notifications.
+- Soft delete support.
+
+### 👥 Customer Management
+- Manage customers, hospitals, and suppliers.
+- Store contact information and addresses.
+- Search and access customer records easily.
+
+### 🧾 Invoice Management
+- Create sales and purchase invoices.
+- Add multiple products to each invoice.
+- Automatic total calculations.
+- Discounts and pricing management.
+- Track previous purchase and sales prices.
+- Generate printable PDF invoices.
+- Share invoices using direct links.
+
+### 💰 Payments & Financial Management
+- Record payments and receipts.
+- Track customer financial transactions.
+- Manage outstanding balances.
+- View transaction history.
+
+### 🔐 Authentication & Security
+- Secure login system.
+- Session management.
+- Login rate limiting.
+- Role-based permissions.
+- Protected routes.
+
+### 🎨 User Interface
+- Modern Admin Dashboard.
+- Arabic RTL support.
+- Responsive design.
+- Light and Dark modes.
+- Interactive notifications.
+- Keyboard-friendly invoice creation.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Usage |
+|---|---|
+| PHP 8.4 | Backend Programming |
+| Laravel 13 | Backend Framework |
+| MySQL / MariaDB | Database |
+| HTML5 | Structure |
+| CSS3 | Styling |
+| JavaScript | Frontend Interactions |
+| Bootstrap 5 | UI Framework |
+| AJAX | Asynchronous Requests |
+| jQuery | DOM Manipulation |
+| mPDF | PDF Generation |
+| Composer | Dependency Management |
+
+---
+
+## 🔒 Security
+
+MED LINK implements several security practices:
+
+- Authentication and authorization.
+- Protected application routes.
+- Login rate limiting.
+- CSRF protection.
+- Server-side validation.
+- Database transactions for critical operations.
+- Password hashing.
+
+---
+
+## 🎯 Project Objectives
+
+- Simplify medical inventory management.
+- Reduce manual errors in sales and purchases.
+- Improve financial transaction tracking.
+- Provide accurate and organized invoice management.
+- Build a reliable and maintainable management system.
+
+---
+
+## 🔮 Future Improvements
+
+- RESTful API integration.
+- Advanced reporting and analytics.
+- Automated database backups.
+- Enhanced mobile experience.
+- More advanced financial reports.
+
+---
+
+## 👨‍💻 Developer
+
+**Mohamed Hesham**
+
+PHP / Laravel Backend Developer
+
+Computer Science Student at Al-Azhar University.
+
+---
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>MED LINK</strong><br>
+  Smart Management. Better Organization.
 </p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
